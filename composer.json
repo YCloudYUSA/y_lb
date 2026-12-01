@@ -38,7 +38,7 @@
     "drupal/ws_colorway_canada": "^2.0",
     "drupal/ws_lb_tabs": "^3.0",
     "drupal/ws_code_block": "^1.0.0 || ~1.1.0",
-    "drupal/ws_event": "^2.0",
+    "drupal/ws_event": "^2.0 || ^3.0",
     "drupal/ws_promotion": "^2.0",
     "drupal/y_branch": "^1.1.0",
     "drupal/y_camp": "^3.0",
