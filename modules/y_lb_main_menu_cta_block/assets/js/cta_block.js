@@ -1,44 +1,73 @@
-(function ($, Drupal) {
+(function (Drupal) {
 
   'use strict';
+
+  /**
+   * Whether any of the elements has the class.
+   */
+  function anyHasClass(elements, className) {
+    return elements.some(function (element) {
+      return element.classList.contains(className);
+    });
+  }
+
+  /**
+   * Shows the CTA block again; a block when a stylesheet still hides it.
+   */
+  function showCtaBlock(block) {
+    block.style.display = '';
+    if (getComputedStyle(block).display === 'none') {
+      block.style.display = 'block';
+    }
+  }
+
+  /**
+   * Hides every CTA block of the menu.
+   */
+  function hideAllCtaBlocks() {
+    document.querySelectorAll('.ws-menu-cta-block').forEach(function (block) {
+      block.style.display = 'none';
+    });
+  }
 
   /**
    * Handle a displaying the CTA block in dropdown for the 2nd level of the menu.
    */
   Drupal.behaviors.cta_block_in_dropdown_menu = {
     attach: function (context) {
-      const header = $('.ws-header', context);
+      const headers = Array.from(context.querySelectorAll('.ws-header'));
 
-      $('.dropdown-submenu .menu-link-item').click(function (e) {
-        if ($(this).parent().hasClass('children')) {
-          e.stopPropagation();
-          e.preventDefault();
-        }
-
-        const menuCtaBlock = $(this).parent().parent().parent().parent().find('.ws-menu-cta-block');
-        if (menuCtaBlock !== 'undefined') {
-          menuCtaBlock.hide();
-        }
+      document.querySelectorAll('.dropdown-submenu .menu-link-item').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (link.parentElement.classList.contains('children')) {
+            e.stopPropagation();
+            e.preventDefault();
+          }
+          const container = link.parentElement.parentElement.parentElement.parentElement;
+          container.querySelectorAll('.ws-menu-cta-block').forEach(function (block) {
+            block.style.display = 'none';
+          });
+        });
       });
 
-      const firstLevelItem = $('.header-nav__links .dropdown', context);
-      const firstLevelItemLink = $(firstLevelItem, context).children('a');
-
-      $(firstLevelItemLink, context).click(function (e) {
-        const menuCtaBlock = $(this).parent().find('.ws-menu-cta-block');
-        const secondLevelItemLink = $(this).parent().find('.level-3');
-        if (menuCtaBlock !== 'undefined' && header.hasClass('desktop')) {
-          secondLevelItemLink.removeClass('open');
-          menuCtaBlock.show();
-        }
+      context.querySelectorAll('.header-nav__links .dropdown > a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const dropdown = link.parentElement;
+          if (anyHasClass(headers, 'desktop')) {
+            dropdown.querySelectorAll('.level-3').forEach(function (submenu) {
+              submenu.classList.remove('open');
+            });
+            dropdown.querySelectorAll('.ws-menu-cta-block').forEach(showCtaBlock);
+          }
+        });
       });
 
       // Hide the menu CTA block after resizing.
-      $(window).resize(function () {
-        if ($('.ws-header', context).hasClass('mobile')) {
-          $('.ws-menu-cta-block').hide();
+      window.addEventListener('resize', function () {
+        if (anyHasClass(Array.from(context.querySelectorAll('.ws-header')), 'mobile')) {
+          hideAllCtaBlocks();
         }
       });
     }
   };
-})(jQuery, Drupal);
+})(Drupal);

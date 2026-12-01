@@ -2,6 +2,11 @@
 @import "_mixins";
 @import "_variables";
 
+// Set by core's Drupal.displace() to the width the admin sidebar takes.
+$header-offset: var(--drupal-displace-offset-left, 0px);
+// What the logo (200px plus the column padding) and the right-hand links need.
+$header-side-min: 13.5rem;
+
 .header:not(.layout-builder__layout) {
   &.ws-header {
     display: block;
@@ -378,9 +383,16 @@
         flex-wrap: nowrap;
       }
 
+      // The core Navigation sidebar narrows the page of an editor by the
+      // displace offset (0 for a visitor). The menu column takes what the side
+      // columns leave, so it would lose 58% of the offset and the menu would
+      // collapse at a window width where it fits for a visitor. The side
+      // columns give that room back (20% the logo column, 80% the right one),
+      // down to a floor that still holds their content; below it (an editor
+      // window under about 1700px) the menu has less than a visitor's.
       &-left-column {
-        flex: 0 0 16.66666667%;
-        max-width: 16.66666667%;
+        flex: 0 0 max(calc(16.66666667% - 0.11666667 * #{$header-offset}), min(16.66666667%, $header-side-min));
+        max-width: max(calc(16.66666667% - 0.11666667 * #{$header-offset}), min(16.66666667%, $header-side-min));
       }
 
       &-middle-column {
@@ -392,8 +404,8 @@
       }
 
       &-right-column {
-        flex: 0 0 25%;
-        max-width: 25%;
+        flex: 0 0 max(calc(25% - 0.46666667 * #{$header-offset}), min(25%, $header-side-min));
+        max-width: max(calc(25% - 0.46666667 * #{$header-offset}), min(25%, $header-side-min));
 
         nav {
           height: 95px;
