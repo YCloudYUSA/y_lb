@@ -1,5 +1,5 @@
 layout_builder:
-  version: 1.26
+  version: 1.27
   css:
     theme:
       assets/css/layout-builder.css: { minified: false, weight: 1001 }
@@ -7,7 +7,8 @@ layout_builder:
     assets/js/media_modal.js: { minified: false }
   dependencies:
     - core/drupal
-    - core/jquery
+    - core/drupal.ajax
+    - core/drupal.dialog.ajax
 
 main:
   version: 1.39
