@@ -159,6 +159,30 @@
   }
 
   /**
+   * Measures the menu again when the admin sidebar changes the page width.
+   *
+   * The sidebar of core Navigation sets its offset after the first measure and
+   * moves it when an editor collapses or expands it; neither fires `resize`.
+   * The wait lets the sidebar's own 150 ms transition end first.
+   */
+  function watchViewportOffset() {
+    const root = document.documentElement;
+    const offset = function () {
+      return getComputedStyle(root).getPropertyValue('--drupal-displace-offset-left');
+    };
+    let last_offset = offset();
+    let timer = null;
+    new MutationObserver(function () {
+      if (offset() === last_offset) {
+        return;
+      }
+      last_offset = offset();
+      clearTimeout(timer);
+      timer = setTimeout(switchMainMenuType, 200);
+    }).observe(root, { attributes: true, attributeFilter: ['style'] });
+  }
+
+  /**
    * Opens the mobile menu.
    */
   function openMobileMenu(menu) {
@@ -310,6 +334,8 @@
       else {
         switchMainMenuType();
       }
+
+      once('header-viewport-offset', 'html', context).forEach(watchViewportOffset);
 
       let last_width = window.innerWidth;
       window.addEventListener('resize', function () {
