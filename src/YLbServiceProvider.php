@@ -18,8 +18,14 @@ class YLbServiceProvider extends ServiceProviderBase {
     // Replace the event subscriber to prepare layout.
     if ($container->hasDefinition('layout_builder.element.prepare_layout')) {
       $definition = $container->getDefinition('layout_builder.element.prepare_layout');
+      // Core 12 declares the service without arguments (autowired), so the
+      // three constructor arguments are listed here.
       $definition->setClass('Drupal\y_lb\EventSubscriber\PrepareLayout')
-        ->addArgument(new Reference('request_stack'));
+        ->setArguments([
+          new Reference('layout_builder.tempstore_repository'),
+          new Reference('messenger'),
+          new Reference('request_stack'),
+        ]);
     }
   }
 

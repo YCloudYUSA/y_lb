@@ -5,6 +5,7 @@ namespace Drupal\y_lb\Plugin\Block;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Extension\ModuleExtensionList;
+use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
@@ -190,8 +191,8 @@ class SiteLogoBlock extends BlockBase implements ContainerFactoryPluginInterface
    */
   private function ylbPreprocessPageLogo(&$build) {
 
-    $build['#logo_url'] = theme_get_setting('logo.path') ?
-      $this->fileUrlGenerator->generateAbsoluteString(theme_get_setting('logo.path'))
+    $build['#logo_url'] = self::getThemeSetting('logo.path') ?
+      $this->fileUrlGenerator->generateAbsoluteString(self::getThemeSetting('logo.path'))
       : '';
     $build['#transparent_logo_url'] = $build['#mobile_logo_url'] = $build['#logo_url'];
 
@@ -224,18 +225,34 @@ class SiteLogoBlock extends BlockBase implements ContainerFactoryPluginInterface
    */
   private function ylbPreprocessLogoForCampsNode(&$build) {
     if (\Drupal::service('openy_loc_camp.camp_service')->nodeHasOrIsCamp($this->node)) {
-      if ($camp_logo_uri = $this->getFileUriByFid(theme_get_setting('openy_carnation_camp_section_logo'))) {
+      if ($camp_logo_uri = $this->getFileUriByFid(self::getThemeSetting('openy_carnation_camp_section_logo'))) {
         $build['#logo_url'] = $this->fileUrlGenerator->generateAbsoluteString($camp_logo_uri);
       }
-      $build['#camp_favicon'] = $this->fileUrlGenerator->generateAbsoluteString($this->getFileUriByFid(theme_get_setting('openy_carnation_camp_favicon')));
+      $build['#camp_favicon'] = $this->fileUrlGenerator->generateAbsoluteString($this->getFileUriByFid(self::getThemeSetting('openy_carnation_camp_favicon')));
     }
+  }
+
+  /**
+   * Reads a setting of the active theme.
+   *
+   * Static, so the constructor stays as it is: SmallYSiteLogoBlock extends
+   * this block.
+   *
+   * @param string $name
+   *   The setting name.
+   *
+   * @return mixed
+   *   The setting value.
+   */
+  private static function getThemeSetting(string $name): mixed {
+    return \Drupal::service(ThemeSettingsProvider::class)->getSetting($name);
   }
 
   /**
    * Determine colored logo that uploaded in the theme settings.
    */
   private function ylbGetThemeColoredLogo() {
-    if ($colored_logo = $this->getFileUriByFid(theme_get_setting('colored_logo'))) {
+    if ($colored_logo = $this->getFileUriByFid(self::getThemeSetting('colored_logo'))) {
       return $this->fileUrlGenerator
         ->generateAbsoluteString($colored_logo);
     }

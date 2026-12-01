@@ -7,3 +7,4 @@ dependencies:
   - y_lb
   - drupal:menu_item_extras
   - drupal:media_library
+upgrade_tool_tracked: true

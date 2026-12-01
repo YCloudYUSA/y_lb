@@ -1,11 +1,10 @@
 # Custom module library for general purposes.
 cta_block:
-  version: 1.4
+  version: 1.5
   css:
     theme:
       assets/css/cta_block.css: { preprocess: true }
   js:
     assets/js/cta_block.js: { minified: false }
   dependencies:
-    - core/jquery
     - core/drupal
