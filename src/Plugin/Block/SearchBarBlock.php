@@ -2,8 +2,10 @@
 
 namespace Drupal\y_lb\Plugin\Block;
 
+use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Url;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -63,12 +65,33 @@ class SearchBarBlock extends BlockBase implements ContainerFactoryPluginInterfac
    */
   public function build() {
 
-    $build['#display_search'] = theme_get_setting('display_search_form');
-    $build['#search_key'] = theme_get_setting('search_query_key');
-    $search_alias = 'internal:/' . theme_get_setting('search_page_alias');
+    $build['#display_search'] = self::getThemeSetting('display_search_form');
+    $build['#search_key'] = self::getThemeSetting('search_query_key');
+    $search_alias = 'internal:/' . self::getThemeSetting('search_page_alias');
     $build['#search_results_path'] = Url::fromUri($search_alias)->toString();
 
     return $build;
+  }
+
+  /**
+   * Reads a setting of the active theme.
+   *
+   * Static, so the constructor stays as it is.
+   *
+   * @param string $name
+   *   The setting name.
+   *
+   * @return mixed
+   *   The setting value.
+   */
+  private static function getThemeSetting(string $name): mixed {
+    // The service is new in 11.3; theme_get_setting() is still there before it.
+    return DeprecationHelper::backwardsCompatibleCall(
+      \Drupal::VERSION,
+      '11.3.0',
+      fn () => \Drupal::service(ThemeSettingsProvider::class)->getSetting($name),
+      fn () => theme_get_setting($name),
+    );
   }
 
 }

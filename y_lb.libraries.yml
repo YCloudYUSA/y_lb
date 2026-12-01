@@ -1,5 +1,5 @@
 layout_builder:
-  version: 1.26
+  version: 1.27
   css:
     theme:
       assets/css/layout-builder.css: { minified: false, weight: 1001 }
@@ -7,10 +7,11 @@ layout_builder:
     assets/js/media_modal.js: { minified: false }
   dependencies:
     - core/drupal
-    - core/jquery
+    - core/drupal.ajax
+    - core/drupal.dialog.ajax
 
 main:
-  version: 1.38
+  version: 1.39
   css:
     theme:
       assets/css/colors.css: { minified: false }
@@ -22,7 +23,7 @@ main:
     assets/js/mobile_tables.js: { }
   dependencies:
       - core/drupal
-      - core/jquery
+      - core/once
 
 override:
   version: 1.0
@@ -63,15 +64,15 @@ footer:
       assets/css/footer.css: { preprocess: true }
 
 header:
-  version: 1.20
+  version: 1.22
   css:
     component:
       assets/css/header.css: { preprocess: true }
   js:
     assets/js/header.js: { minified: false }
   dependencies:
-    - core/jquery
     - core/drupal
+    - core/once
 
 main_menu:
   version: 1.22

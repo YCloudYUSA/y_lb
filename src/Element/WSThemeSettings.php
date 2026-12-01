@@ -27,9 +27,6 @@ class WSThemeSettings extends FormElementBase implements FormElementInterface {
         [$class, 'processWSThemeSettings'],
       ],
       '#theme_wrappers' => ['container'],
-      '#value_callback' => [
-        [$class, 'valueCallback'],
-      ],
       '#component' => NULL,
     ];
   }

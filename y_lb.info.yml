@@ -29,3 +29,4 @@ dependencies:
   - drupal:simple_sitemap
   - drupal:lb_claro
 
+upgrade_tool_tracked: true
