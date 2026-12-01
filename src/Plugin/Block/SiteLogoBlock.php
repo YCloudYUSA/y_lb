@@ -2,6 +2,7 @@
 
 namespace Drupal\y_lb\Plugin\Block;
 
+use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Extension\ModuleExtensionList;
@@ -245,7 +246,13 @@ class SiteLogoBlock extends BlockBase implements ContainerFactoryPluginInterface
    *   The setting value.
    */
   private static function getThemeSetting(string $name): mixed {
-    return \Drupal::service(ThemeSettingsProvider::class)->getSetting($name);
+    // The service is new in 11.3; theme_get_setting() is still there before it.
+    return DeprecationHelper::backwardsCompatibleCall(
+      \Drupal::VERSION,
+      '11.3.0',
+      fn () => \Drupal::service(ThemeSettingsProvider::class)->getSetting($name),
+      fn () => theme_get_setting($name),
+    );
   }
 
   /**
