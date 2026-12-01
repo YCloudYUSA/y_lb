@@ -63,15 +63,15 @@ footer:
       assets/css/footer.css: { preprocess: true }
 
 header:
-  version: 1.20
+  version: 1.21
   css:
     component:
       assets/css/header.css: { preprocess: true }
   js:
     assets/js/header.js: { minified: false }
   dependencies:
-    - core/jquery
     - core/drupal
+    - core/once
 
 main_menu:
   version: 1.22
