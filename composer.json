@@ -34,7 +34,7 @@
     "drupal/node_revision_delete": "^2.0@alpha || ^2",
     "drupal/openy_gtranslate": "^1 || ^2.0.0",
     "drupal/scheduler": "^2.0@RC || ^2.0",
-    "drupal/simple_sitemap": "^3.7 || ^4.1",
+    "drupal/simple_sitemap": "^4.1 || ^5.0 || 5.x-dev",
     "drupal/ws_colorway_canada": "^2.0",
     "drupal/ws_lb_tabs": "^3.0",
     "drupal/ws_code_block": "^1.0.0 || ~1.1.0",
