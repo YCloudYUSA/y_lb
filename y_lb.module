@@ -15,6 +15,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\LegacyModuleImplementsAlter;
 use Drupal\block_content\BlockContentInterface;
 use Drupal\editor\Entity\Editor;
+use Drupal\inline_entity_form\ElementSubmit;
 use Drupal\layout_builder\Entity\LayoutBuilderEntityViewDisplay;
 use Drupal\layout_builder\Form\DefaultsEntityForm;
 use Drupal\layout_builder\Form\OverridesEntityForm;
@@ -235,6 +236,19 @@ function y_lb_form_layout_builder_add_block_alter(&$form, FormStateInterface $fo
     && isset($form['settings']['label_display'])) {
     // Uncheck the 'Display Title' by default.
     $form['settings']['label_display']['#default_value'] = FALSE;
+  }
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() for layout_builder_configure_block.
+ *
+ * Layout Builder builds the block fields in #process, after Inline Entity
+ * Form's own form alter, so its submit handler is never attached and a new
+ * order of the inline items is lost on submit.
+ */
+function y_lb_form_layout_builder_configure_block_alter(&$form, FormStateInterface $form_state) {
+  if (class_exists(ElementSubmit::class)) {
+    ElementSubmit::attach($form, $form_state);
   }
 }
 
